@@ -1,0 +1,66 @@
+schema_version: "1.0"
+name: crm-geo
+version: 1.0.0
+publisher: agromeda
+display_name:
+  es: CRM Geo
+  en: Geo CRM
+description:
+  es: Gestión de clientes y prospectos con geolocalización por parcela y rutas comerciales.
+  en: Customer + prospect management with parcel geolocation and commercial routes.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-crm-geo
+categories: [commercialization, integration]
+min_app_version: "2.0.0"
+target_size_kb_max: 2048
+permissions:
+  - read:active_parcel
+  - read:org_members
+  - write:activity_log
+  - device:location
+  - ai_edit:invoke
+  - ai_chat:context
+  - storage:local
+pricing:
+  model: subscription
+  tier_required: Pro
+contributes:
+  sidebar_entries:
+    - id: crm_main
+      label: { es: CRM Geo, en: Geo CRM }
+      icon: people_outlined
+      route: /crm
+      order: 250
+  screens:
+    - id: crm_list
+      route: /crm
+      runtime: declarative
+      entry: ui/list.yaml
+    - id: crm_map
+      route: /crm/mapa
+      runtime: declarative
+      entry: ui/map.yaml
+    - id: crm_contact
+      route: /crm/contacto/:contactId
+      runtime: declarative
+      entry: ui/contact.yaml
+  milpa_topics:
+    - knowledge/canales-venta-mx.milpa-pack.yaml
+  ai_edit_handlers:
+    - action_key: crm.contact.create
+      label: { es: Agregar contacto, en: Add contact }
+      category: crm
+      fields:
+        - { name: name, type: string, required: true }
+        - { name: kind, type: enum, enum_values: [customer, prospect, supplier, distributor], required: true }
+        - { name: phone, type: phone }
+        - { name: lat, type: number }
+        - { name: lng, type: number }
+    - action_key: crm.deal.create
+      label: { es: Registrar acuerdo comercial, en: Log commercial deal }
+      category: crm
+      fields:
+        - { name: contact_id, type: string, required: true }
+        - { name: crop_type, type: string, required: true }
+        - { name: volume_kg, type: number, required: true }
+        - { name: price_per_kg_usd, type: number, required: true }
